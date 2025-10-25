@@ -2189,9 +2189,12 @@ export default function Home() {
 
                 {/* Online Status Indicator - PC */}
                 <div className="hidden lg:flex items-center space-x-2 px-3 py-1.5 bg-gradient-to-r from-orange-100 via-orange-200 to-orange-300 backdrop-blur-sm rounded-full border border-orange-300">
-                  <span className="text-lg">
-                    {isOnline ? '🟢' : '🔴'}
-                  </span>
+                  <div className="relative">
+                    <div className={`w-5 h-5 rounded-full ${isOnline ? 'bg-green-500' : 'bg-red-500'} ${isOnline ? 'animate-pulse' : ''}`}></div>
+                    {isOnline && (
+                      <div className="absolute inset-0 w-5 h-5 rounded-full bg-green-500 animate-ping"></div>
+                    )}
+                  </div>
                   <span className="text-sm font-medium text-black">
                     {isOnline ? 'Online' : 'Offline'}
                   </span>
@@ -2316,9 +2319,12 @@ export default function Home() {
 
               {/* Online Status Indicator - Tablet */}
               <div className="hidden sm:flex items-center space-x-1 px-2 py-1 bg-gradient-to-r from-orange-100 via-orange-200 to-orange-300 backdrop-blur-sm rounded-full border border-orange-300">
-                <span className="text-sm">
-                  {isOnline ? '🟢' : '🔴'}
-                </span>
+                <div className="relative">
+                  <div className={`w-4 h-4 rounded-full ${isOnline ? 'bg-green-500' : 'bg-red-500'} ${isOnline ? 'animate-pulse' : ''}`}></div>
+                  {isOnline && (
+                    <div className="absolute inset-0 w-4 h-4 rounded-full bg-green-500 animate-ping"></div>
+                  )}
+                </div>
                 <span className="text-xs font-medium text-black">
                   {isOnline ? 'Online' : 'Offline'}
                 </span>
@@ -2331,9 +2337,12 @@ export default function Home() {
 
               {/* Online Status Indicator - Mobile */}
               <div className="sm:hidden flex items-center">
-                <span className="text-lg">
-                  {isOnline ? '🟢' : '🔴'}
-                </span>
+                <div className="relative">
+                  <div className={`w-5 h-5 rounded-full ${isOnline ? 'bg-green-500' : 'bg-red-500'} ${isOnline ? 'animate-pulse' : ''}`}></div>
+                  {isOnline && (
+                    <div className="absolute inset-0 w-5 h-5 rounded-full bg-green-500 animate-ping"></div>
+                  )}
+                </div>
               </div>
 
               {/* Logout Button */}
